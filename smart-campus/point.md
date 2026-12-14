@@ -1,4 +1,4 @@
-# point.md — Status Pengerjaan (final, 12 Desember 2026)
+# point.md — Status Pengerjaan (revisi, 14 Desember 2026)
 
 ## Proyek 1 — Smart Campus Services: SELESAI (kode, runtime, PDF)
 File: `smart-campus/` (overlay Laravel; lihat `smart-campus/README.md`)
@@ -9,8 +9,8 @@ File: `smart-campus/` (overlay Laravel; lihat `smart-campus/README.md`)
 - [x] d. Dashboard per peran
 - [x] e. Cari & filter
 - [x] f. UI responsif (Tailwind CDN)
-- [x] Diuji jalan: overlay dipasang ke Laravel fresh, `php artisan migrate --seed` berhasil, login 302, `/dashboard`, `/letters`, `/letters/create`, `/notifications` 200, `POST /letters` 302 ke detail
-- [x] Laporan PDF: `laporan-smart-campus.pdf` (6 halaman)
+- [x] Diuji jalan: overlay dipasang ke Laravel fresh, `php artisan migrate --seed` berhasil, login 302, `/dashboard`, `/letters`, `/letters/create`, `/notifications` 200, `POST /letters` 302 ke detail. Alur end-to-end juga diuji: surat rekomendasi dibuat → dibayar sandbox (`paid_at`/`payment_ref` terisi) → dosen menyetujui (`reference_no` dan notifikasi terbit). Otorisasi diuji: mahasiswa/dosen lain mendapat 403, admin 200.
+- [x] Laporan PDF: `laporan-smart-campus.pdf` (9 halaman, termasuk 8 screenshot)
 
 ## Proyek 2 — UMKM Digital Marketplace: SELESAI
 File: `umkm-marketplace/` (source + overlay `umkm-marketplace.zip`)
@@ -29,10 +29,10 @@ File: `umkm-marketplace/` (source + overlay `umkm-marketplace.zip`)
 - [ ] Opsional (bukan kewajiban): kunci RajaOngkir nyata dan gateway pembayaran produksi
 
 ## Deliverables
-- `/home/calson/Downloads/pawtugas/smart-campus/` — overlay Proyek 1 + `README.md`
+- `/home/calson/Downloads/pawtugas/smart-campus/` — overlay Proyek 1 + `README.md` + `docs/screenshots/`
 - `/home/calson/Downloads/pawtugas/umkm-marketplace/` — source Proyek 2 (full, dengan vendor untuk local run)
 - `/home/calson/Downloads/pawtugas/umkm-marketplace.zip` — overlay Proyek 2 (71 file, 78 KB)
-- `/home/calson/Downloads/pawtugas/laporan-smart-campus.pdf`
+- `/home/calson/Downloads/pawtugas/laporan-smart-campus.pdf` — 9 halaman, 8 screenshot
 - `/home/calson/Downloads/pawtugas/laporan-umkm-marketplace.pdf`
 - `/home/calson/Downloads/pawtugas/umkm-marketplace/docs/screenshots/` — screenshot JPG untuk laporan
 
@@ -49,4 +49,5 @@ Kalau memakai `umkm-marketplace.zip`: create project Laravel baru, salin isi zip
 ## Catatan
 - Sandbox awal menyatakan tanpa internet/composer, tetapi di lingkungan ini Composer/internet tersedia; karena itu Proyek 2 dibuat sebagai Laravel 13 sungguhan dan diuji (bukan sekadar kode statis).
 - Default: ongkir dan pembayaran simulasi. Isi `RAJAONGKIR_API_KEY` + `ONGKIR_SIMULATE=false` untuk ongkir nyata; ganti `PaymentSandboxService` untuk gateway nyata.
-- `laporan-umkm-marketplace.pdf` dibuat dengan Dompdf dan gambar JPG (GD tidak tersedia di sandbox); laporan Proyek 1 dibuat tanpa gambar.
+- `laporan-umkm-marketplace.pdf` dibuat dengan Dompdf dan gambar JPG (GD tidak tersedia di sandbox); `laporan-smart-campus.pdf` juga memakai 8 gambar JPG pada Bagian 9.
+- Generator PDF Smart Campus: `umkm-marketplace/tools/make-report-smart-campus.php` (memakai vendor Dompdf Proyek 2; GD tidak ada, sehingga screenshot dikonversi ke JPG).

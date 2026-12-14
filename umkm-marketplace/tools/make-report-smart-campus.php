@@ -4,6 +4,26 @@ require __DIR__.'/../vendor/autoload.php';
 
 use Dompdf\Dompdf;
 
+$shots = '/home/calson/Downloads/pawtugas/smart-campus/docs/screenshots';
+
+function img(string $path): string
+{
+    if (! is_file($path)) {
+        return '';
+    }
+
+    return 'data:image/jpeg;base64,'.base64_encode(file_get_contents($path));
+}
+
+$login = img("$shots/01-login.jpg");
+$mhsDash = img("$shots/02-mahasiswa-dashboard.jpg");
+$letters = img("$shots/03-letters-index.jpg");
+$create = img("$shots/04-letter-create.jpg");
+$detail = img("$shots/05-letter-detail.jpg");
+$notifications = img("$shots/06-notifications.jpg");
+$dosenDash = img("$shots/07-dosen-dashboard.jpg");
+$adminDash = img("$shots/08-admin-dashboard.jpg");
+
 $html = <<<'HTML'
 <!DOCTYPE html>
 <html lang="id">
@@ -43,6 +63,10 @@ $html = <<<'HTML'
     .small { font-size: 8pt; color: #4b5563; }
     .pagebreak { page-break-before: always; }
     .center { text-align: center; }
+    .two { width: 100%; border: 0; }
+    .two td { border: 0; padding: 0 3mm 0 0; vertical-align: top; }
+    .shot { width: 100%; border: 1px solid #cbd5e1; margin: 1mm 0 1mm 0; }
+    .caption { font-size: 8pt; color: #475569; margin: 0 0 4mm 0; }
 </style>
 </head>
 <body>
@@ -56,7 +80,7 @@ $html = <<<'HTML'
         Pengajuan surat, notifikasi, cuaca API, &amp; pembayaran sandbox<br><br>
         Nama: Calson Matthew Teny<br>
         NBI: 1462400176<br>
-        12 Desember 2026
+        14 Desember 2026
     </div>
 </div>
 
@@ -94,7 +118,7 @@ $html = <<<'HTML'
 <tr><td>Service</td><td><code>WeatherService</code> (OpenWeather + cache), <code>PaymentSandboxService</code> (simulasi gateway).</td></tr>
 <tr><td>Model</td><td><code>User</code> (role, helper isAdmin/isDosen/isMahasiswa), <code>LetterRequest</code> (konstanta tipe/status, scope filter, needsPayment), <code>AppNotification</code>.</td></tr>
 <tr><td>View</td><td><code>layouts/app.blade.php</code>, auth, dashboard, letters (create/index/show), notifications.</td></tr>
-<tr><td>Database</td><td>Migrasi role pada users, letter_requests, app_notifications; seeder tiga akun demo.</td></tr>
+<tr><td>Database</td><td>Migrasi role pada users, letter_requests, app_notifications; seeder lima akun dan data contoh.</td></tr>
 </table>
 
 <h2>3.2 Alur pengajuan surat</h2>
@@ -152,7 +176,9 @@ MAIL_MAILER=log</code></pre>
 <tr><th style="width:30%">Akun</th><th style="width:20%">Peran</th><th>Keterangan</th></tr>
 <tr><td>admin@campus.test</td><td>admin</td><td>Semua pengajuan &amp; status</td></tr>
 <tr><td>dosen@campus.test</td><td>dosen</td><td>Pengajuan yang ditugaskan; menyetujui rekomendasi</td></tr>
+<tr><td>dosen2@campus.test</td><td>dosen</td><td>Akun dosen kedua untuk contoh distribusi</td></tr>
 <tr><td>mhs@campus.test</td><td>mahasiswa</td><td>Mengajukan/memantau surat &amp; pembayaran</td></tr>
+<tr><td>mhs2@campus.test</td><td>mahasiswa</td><td>Akun mahasiswa kedua untuk contoh data</td></tr>
 </table>
 <p class="small">Semua akun demo memakai password <code>password</code>.</p>
 
@@ -163,6 +189,7 @@ MAIL_MAILER=log</code></pre>
 <li>Login mahasiswa → 302 ke /dashboard; halaman dashboard, daftar pengajuan, form pengajuan, dan notifikasi → HTTP 200.</li>
 <li>Pengajuan surat (POST /letters) → 302 ke halaman detail, membuat data dan notifikasi sesuai alur.</li>
 <li>Keaksesan peran melalui middleware role; CSRF dan validasi server aktif.</li>
+<li>Delapan tangkapan layar (login, dashboard mahasiswa/dosen/admin, daftar pengajuan, form, detail + bayar, notifikasi) disimpan di <code>smart-campus/docs/screenshots</code> dan disisipkan pada Bagian 9.</li>
 </ul>
 <p class="small">Catatan: proyek 1 belum punya suite PHPUnit yang ditulis terpisah; verifikasi utama adalah runtime/HTTP dan pengujian manual alur. (Bukti: proyek uji sementara saat pengerjaan.)</p>
 
@@ -174,7 +201,33 @@ MAIL_MAILER=log</code></pre>
 <li>Belum ada notifikasi email untuk setiap aksi, manajemen pengguna, atau audit lengkap; Tailwind memakai CDN.</li>
 </ul>
 
-<h1>9. Kesimpulan</h1>
+<div class="pagebreak"></div>
+<h1>9. Tampilan Aplikasi</h1>
+<p>Tangkapan layar dari aplikasi yang dijalankan lokal (<code>php artisan serve</code>) menggunakan akun demo dan data contoh pada <code>DatabaseSeeder</code>. Tampilan mencakup halaman masuk, dashboard mahasiswa, daftar pengajuan dengan filter, form pengajuan, detail surat beserta tombol bayar sandbox, notifikasi, dashboard dosen, dan dashboard admin.</p>
+<table class="two">
+<tr>
+<td style="width:50%"><img class="shot" src="__LOGIN__" alt="Halaman masuk"><p class="caption">Gambar 1 — Halaman masuk (login) dengan peran admin/dosen/mahasiswa.</p></td>
+<td style="width:50%"><img class="shot" src="__MHSDASH__" alt="Dashboard mahasiswa"><p class="caption">Gambar 2 — Dashboard mahasiswa: total dan status pengajuan, per jenis layanan, dan pengajuan terbaru.</p></td>
+</tr>
+<tr>
+<td style="width:50%"><img class="shot" src="__LETTERS__" alt="Daftar pengajuan"><p class="caption">Gambar 3 — Daftar pengajuan mahasiswa dengan pencarian/filter status dan tipe.</p></td>
+<td style="width:50%"><img class="shot" src="__CREATE__" alt="Form pengajuan"><p class="caption">Gambar 4 — Form ajukan surat: pilihan tipe, biaya, dosen (khusus rekomendasi), dan keperluan.</p></td>
+</tr>
+</table>
+<div class="pagebreak"></div>
+<table class="two">
+<tr>
+<td style="width:50%"><img class="shot" src="__DETAIL__" alt="Detail surat"><p class="caption">Gambar 5 — Detail surat berstatus Diproses, biaya Rp5.000, dan tombol bayar sandbox.</p></td>
+<td style="width:50%"><img class="shot" src="__NOTIFICATIONS__" alt="Notifikasi"><p class="caption">Gambar 6 — Halaman notifikasi in-app dengan status pengajuan dan tombol tandai semua dibaca.</p></td>
+</tr>
+<tr>
+<td style="width:50%"><img class="shot" src="__DOSENDASH__" alt="Dashboard dosen"><p class="caption">Gambar 7 — Dashboard dosen: pengajuan yang ditugaskan dan menunggu tinjauan.</p></td>
+<td style="width:50%"><img class="shot" src="__ADMINDASH__" alt="Dashboard admin"><p class="caption">Gambar 8 — Dashboard admin: ringkasan seluruh pengajuan, distribusi peran, dan pendapatan sandbox.</p></td>
+</tr>
+</table>
+
+<div class="pagebreak"></div>
+<h1>10. Kesimpulan</h1>
 <p>Smart Campus Services mengimplementasikan alur surat end-to-end (pengajuan, penetapan status, notifikasi in-app/email, pembayaran sandbox) serta integrasi cuaca dengan cache dan dashboard per peran. Runtime test menunjukkan instalasi, login, halaman, dan pengajuan berjalan. Pengembangan lanjutan yang paling penting adalah menambahkan suite otomatis, email nyata/queue, dan integrasi gateway pembayaran.</p>
 
 <div class="box">
@@ -184,6 +237,12 @@ MAIL_MAILER=log</code></pre>
 </body>
 </html>
 HTML;
+
+$html = str_replace(
+    ['__LOGIN__', '__MHSDASH__', '__LETTERS__', '__CREATE__', '__DETAIL__', '__NOTIFICATIONS__', '__DOSENDASH__', '__ADMINDASH__'],
+    [$login, $mhsDash, $letters, $create, $detail, $notifications, $dosenDash, $adminDash],
+    $html
+);
 
 $pdf = new Dompdf();
 $pdf->loadHtml($html, 'UTF-8');

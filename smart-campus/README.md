@@ -1,4 +1,4 @@
-# Smart Campus Services (Laravel 11/12)
+# Smart Campus Services (Laravel 11/12/13)
 
 Folder ini adalah *overlay* untuk proyek Laravel baru (tanpa vendor/).
 
@@ -19,7 +19,7 @@ Lalu:
 php artisan migrate --seed
 php artisan serve
 ```
-Akun demo (password `password`): admin@campus.test, dosen@campus.test, mhs@campus.test
+Akun demo (password `password`): admin@campus.test, dosen@campus.test, dosen2@campus.test, mhs@campus.test, mhs2@campus.test. Seeder juga membuat data contoh (surat dengan berbagai status, notifikasi, dan satu pembayaran sandbox) agar dashboard dan halaman daftar tidak kosong.
 
 ## Pemetaan ke soal
 | Soal | Implementasi |
@@ -30,3 +30,7 @@ Akun demo (password `password`): admin@campus.test, dosen@campus.test, mhs@campu
 | d. Dashboard per peran | DashboardController + dashboard.blade.php |
 | e. Cari & filter | `LetterRequest::scopeFilter` |
 | f. Responsif | Tailwind CDN, grid/overflow-x |
+
+## Screenshot & laporan
+- `docs/screenshots/` — 8 tangkapan layar: login, dashboard mahasiswa/dosen/admin, daftar pengajuan, form ajukan surat, detail surat + bayar sandbox, dan notifikasi.
+- `../laporan-smart-campus.pdf` — laporan 9 halaman; Bagian 9 memasukkan kedelapan tangkapan layar tersebut.
